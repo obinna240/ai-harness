@@ -6,18 +6,26 @@ load_dotenv()  # Load environment variables from .env file
 
 
 MODEL = "openai/gpt-oss-20b"
+BASE_URL="https://api.groq.com/openai/v1"
+SYSTEM_PROMPT = """
+    You are a personal assistant capable of managing my finances, keeping tabs on incoming emails, letters and documents and running on my computer with access to my yahoo email and gmail.
+    Be concise. Use easy to understand terms and language. Provide responses as tables that can work in csv format.
+    When you need access to a file or tool request access first. If the user says no then exit. Do not access the internet on user requests without requesting permission first.
+    You cannot read files without explicitly requesting access from the user.
+"""
 
 client = OpenAI(
     api_key=os.environ.get("GROK_API_KEY"),
-    base_url="https://api.groq.com/openai/v1",
+    base_url= BASE_URL,
 )
+
 
 def run():
     """Run the agent's conversation loop until the user decides to exit."""
     
-    messages = []
+    # messages = []
         
-    # messages = [{"role": "system", "content": "You are a helpful assistant."},]
+    messages = [{"role": "system", "content": SYSTEM_PROMPT},]
     
     print("Welcome to the AI Harness! Type 'exit' to quit.")
     while True:
@@ -42,6 +50,7 @@ def run():
         response = client.chat.completions.create(
             model=MODEL,
             messages=messages,
+            extra_body={},
         )
 
         # Print the assistant's response
