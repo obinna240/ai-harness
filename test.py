@@ -16,6 +16,7 @@ response = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello! Can you help me with a programming question?"}
     ],
+    extra_body={},
 )
 
 # response = client.responses.create(
